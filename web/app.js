@@ -355,7 +355,8 @@ function shareLink() { return `${location.origin}/#/g/${ui.id}`; }
 async function share() {
   const url = shareLink();
   const text = `You're invited to "${ui.data.group.name}". Join us, swipe privately and only mutual yeses are revealed:`;
-  if (navigator.share) { try { await navigator.share({ title: ui.data.group.name, text, url }); return; } catch { /* cancelled */ } }
+  // The system share sheet suits phones; on a computer, copying the link is quicker.
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: ui.data.group.name, text, url }); return; } catch { /* cancelled */ } }
   try { await navigator.clipboard.writeText(url); toast('Invite link copied'); }
   catch { prompt('Copy this invite link', url); }
 }
