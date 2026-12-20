@@ -1,0 +1,10 @@
+{
+  "name": "first-christmas-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "dev": "node local.js",
+    "test": "node --test"
+  }
+}
